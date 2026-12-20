@@ -11,11 +11,13 @@
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:linear-gradient(160deg,#faf6ee 0%,#f3ecdd 55%,#ece2cc 100%);-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .nav{position:sticky;top:14px;z-index:20;margin-top:14px}
-.navin{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid rgba(51,36,15,.10);border-radius:999px;padding:10px 14px 10px 18px;box-shadow:0 18px 45px rgba(51,36,15,.14)}
+.navin{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.54);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.82);border-radius:999px;padding:10px 14px 10px 18px;box-shadow:0 12px 38px rgba(51,36,15,.14),inset 0 1px 0 rgba(255,255,255,.92)}
+.navin::before{content:"";position:absolute;inset:1px 1px auto;height:55%;border-radius:999px 999px 50% 50%;opacity:.65;background:linear-gradient(100deg,rgba(255,255,255,.76),rgba(255,255,255,.08));pointer-events:none}
+.navin>*{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;letter-spacing:.12em;font-size:15px;color:var(--brown)}
 .logo{width:32px;height:32px;border-radius:50%;background:var(--brown);color:#e8c97a;display:grid;place-items:center;font-size:12px}
-.navprice{background:var(--brown);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px}
-.navsupport{font-weight:600;font-size:14px;color:var(--brown);padding:8px 10px}
+.navprice{background:linear-gradient(135deg,#57401c,var(--brown));color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(51,36,15,.25)}
+.navsupport{font-weight:600;font-size:14px;color:var(--brown);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 34px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--brown)}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
@@ -24,7 +26,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,7vw,74px);li
 .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--brown);color:#fff;padding:17px 28px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 14px 30px rgba(51,36,15,.25)}
 .cta:hover{filter:brightness(1.15)}.cta .arr{color:#e8c97a}
-.ghost{display:inline-flex;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--brown);padding:16px 24px;border-radius:999px;font-weight:700;font-size:15px}
+.ghost{display:inline-flex;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);color:var(--brown);padding:16px 24px;border-radius:999px;font-weight:700;font-size:15px;-webkit-backdrop-filter:blur(14px) saturate(145%);backdrop-filter:blur(14px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(51,36,15,.10)}
 .fine{font-size:12.5px;color:var(--muted);max-width:520px;margin-top:16px;line-height:1.6}
 .stage{position:relative;min-height:440px}
 .cv{background:var(--paper);border-radius:20px;box-shadow:0 30px 70px rgba(51,36,15,.20);border:1px solid var(--line);padding:22px;position:relative;z-index:2}
@@ -76,7 +78,7 @@ footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line
 </head>
 <body>
 <div class="wrap">
-<nav class="nav"><div class="navin"><a class="brand" href="#top"><span class="logo">JW</span> JOB-WIN PACK</a><span class="navprice">£5</span><a class="navsupport" href="mailto:bossukhraj@gmail.com">Support</a></div></nav>
+<nav class="nav"><div class="navin"><a class="brand" href="#top"><span class="logo">JW</span> JOB-WIN PACK</a><span class="navprice">£5</span><a class="navsupport" href="support.html">Support</a></div></nav>
 
 <header class="hero" id="top">
 <div>
@@ -84,7 +86,7 @@ footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line
 <h1>Walk in ready. Walk out hired.</h1>
 <p class="sub">A sharp 1-page CV, a cover letter that sounds like you, and interview answers you can actually say out loud. No filler — just the words that get you the job.</p>
 <div class="ctas"><a class="cta" href="https://buy.stripe.com/9B67sFbWqejB8zT5WdbMQ0d">Get the pack — £5 <span class="arr">→</span></a><a class="ghost" href="#inside">See what's inside</a></div>
-<p class="fine">Digital product, supplied straight after payment. By paying you agree supply starts immediately. Faulty file? Email bossukhraj@gmail.com.</p>
+<p class="fine">Digital product, supplied straight after payment. By paying you agree supply starts immediately (see <a href="terms.html" style="text-decoration:underline">Terms</a>). Faulty file? Email roxhelpp@gmail.com.</p>
 </div>
 <div class="stage" aria-label="Preview of the CV, cover letter and interview templates">
 <div class="letter"><b>Cover letter</b><br/><span>Dear Hiring Team,</span><br/>I’m applying for the role at <span>[Company]</span> because…</div>
@@ -144,11 +146,11 @@ footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line
 <details><summary>What format is it?</summary><p>Ready-to-edit templates on the pack page. Copy into Google Docs, Word or Pages, fill in your details and export as PDF.</p></details>
 <details><summary>When do I get it?</summary><p>Straight after payment — the pack opens automatically. Instant download, no waiting.</p></details>
 <details><summary>I have no experience. Will it help?</summary><p>Yes. The no-experience section turns coursework, group projects, societies and part-time work into proper CV proof.</p></details>
-<details><summary>What if something does not work?</summary><p>Email bossukhraj@gmail.com and it will be fixed or replaced.</p></details>
+<details><summary>What if something does not work?</summary><p>Email roxhelpp@gmail.com and it will be fixed or replaced.</p></details>
 </div></section>
 
 <div class="final"><h2>You don’t need more motivation. You need the words.</h2><p>Grab the pack, tailor it in 10 minutes, send the application today.</p><a class="cta" href="https://buy.stripe.com/9B67sFbWqejB8zT5WdbMQ0d">Get the pack — £5 <span class="arr">→</span></a></div>
 </div>
-<footer>Student Job-Win Pack · Instant delivery after payment · For personal use only<br/><a href="mailto:bossukhraj@gmail.com">Support: bossukhraj@gmail.com</a> · <a href="https://mealmatestudent.vercel.app/">MealMate</a> · <a href="https://rox-wallpaper-store.vercel.app/">ROX</a> · © 2026</footer>
+<footer>Student Job-Win Pack · Instant delivery after payment · For personal use only<br/><a href="mailto:roxhelpp@gmail.com">Support: roxhelpp@gmail.com</a> · <a href="https://mealmatestudent.vercel.app/">MealMate</a> · <a href="https://rox-wallpaper-store.vercel.app/">ROX</a> · <a href="support.html">Support</a> · <a href="terms.html">Terms</a> · © 2026</footer>
 </body>
 </html>
